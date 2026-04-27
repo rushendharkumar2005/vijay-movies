@@ -1,0 +1,69 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+nav{
+    background-color: black;
+    color: white;
+    padding: 15px;
+    
+    
+}
+nav:hover{
+color: purple;
+}
+li,h1,ul{
+    display: inline;
+}
+ul{
+    margin-left: 60%;
+}
+li{
+    color: bisque;
+}
+li:hover{
+    color: purple;
+    
+    
+}
+input{
+width: 90%;
+padding: 10px;
+margin: 20px;
+}
+.box{
+    border-color: black;
+    border-style: solid;
+    display: inline-block;
+    width: 200px;
+    margin: 10px;
+    padding: 20px;
+    text-align: center;
+    background-color:whitesmoke;
+    }
+    p:hover{
+        color:white;
+        background-color: black;
+    }
+    
+    .contact{
+        padding: 20px;
+    }
+    body{
+        background-image: url(images.jpg);
+        background-size:100% ;
+    }
+    .tt{
+        font-style:initial;
+    }
+
+
+
+
+    
+    
+
+
+    
+
+
