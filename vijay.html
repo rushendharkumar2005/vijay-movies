@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Tamil:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#FFD700;
+  --dark-gold:#B8860B;
+  --bg:linear-gradient(135deg, #0a0a0a 0%, #1a1a2a 50%, #0a0a0a 100%);
+  --card-bg:linear-gradient(145deg, #111 0%, #1a1a1a 100%);
+  --accent:#E50914;
+  --shadow:rgba(255,215,0,0.1);
+}
+body{
+  background:var(--bg);
+  background-attachment:fixed;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,10,0,0.95) 50%, rgba(10,10,10,0.95) 100%);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+  padding:32px 32px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(255,215,0,0.08) 0%,transparent 70%);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+.header-star{
+  font-size:14px;color:var(--gold);letter-spacing:4px;margin-bottom:8px;font-weight:600;
+  text-shadow:0 0 10px var(--gold);
+}
+.header-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:72px;letter-spacing:8px;
+  background:linear-gradient(45deg, #fff 0%, var(--gold) 50%, #B8860B 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+  text-shadow:0 0 20px rgba(255,215,0,0.5);
+  animation:shine 3s ease-in-out infinite;
+}
+@keyframes shine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+.header-sub{
+  font-size:14px;color:#ccc;letter-spacing:3px;margin-top:8px;
+  text-shadow:0 0 5px rgba(255,255,255,0.3);
+}
+.header-stats{
+  display:flex;justify-content:center;gap:48px;margin-top:24px;
+}
+.stat{text-align:center}
+.stat-num{
+  font-size:32px;font-weight:900;color:var(--gold);font-family:'Bebas Neue',sans-serif;
+  text-shadow:0 0 10px var(--gold);
+}
+.stat-label{font-size:12px;color:#aaa;letter-spacing:1px}
+
+/* CONTROLS */
+.controls{
+  padding:24px 32px;
+  display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+  background:linear-gradient(135deg, rgba(13,13,13,0.9) 0%, rgba(26,26,26,0.9) 100%);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #1f1f1f;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+.search-box{
+  flex:1;min-width:250px;
+  background:linear-gradient(145deg, #1a1a1a 0%, #222 100%);
+  border:1px solid #333;border-radius:12px;
+  padding:12px 18px;color:#fff;font-size:15px;font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:all 0.3s;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.5);
+}
+.search-box:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(255,215,0,0.2), inset 0 2px 4px rgba(0,0,0,0.5);
+}
+.search-box::placeholder{color:#666}
+.filter-btn{
+  padding:12px 20px;border-radius:12px;border:1px solid #333;
+  background:linear-gradient(145deg, #1a1a1a 0%, #222 100%);
+  color:#888;font-size:14px;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:all 0.3s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.filter-btn.active,.filter-btn:hover{
+  background:linear-gradient(145deg, var(--gold) 0%, #B8860B 100%);
+  color:#000;border-color:var(--gold);
+  font-weight:700;
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(255,215,0,0.3);
+}
+
+/* GRID */
+.grid-container{padding:32px 32px}
+.results-count{
+  font-size:14px;color:#aaa;margin-bottom:20px;
+  text-align:center;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;
+}
+
+/* CARD */
+.card{
+  background:var(--card-bg);
+  border-radius:16px;border:1px solid #1f1f1f;
+  overflow:hidden;cursor:pointer;
+  transition:all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+  position:relative;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(45deg, transparent 30%, rgba(255,215,0,0.05) 50%, transparent 70%);
+  transform:translateX(-100%);
+  transition:transform 0.6s;
+}
+.card:hover::before{transform:translateX(100%)}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 60px rgba(255,215,0,0.2);
+  border-color:var(--gold);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px) scale(0.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.card-poster{
+  width:100%;height:180px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(10,10,10,0.8) 100%);
+}
+.card-poster::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+}
+.card-year-badge{
+  position:absolute;top:12px;left:12px;
+  background:linear-gradient(145deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.8) 100%);
+  border:1px solid var(--gold);
+  color:var(--gold);font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:8px;letter-spacing:1px;
+  backdrop-filter:blur(5px);
+}
+.card-num{
+  position:absolute;bottom:12px;right:12px;
+  font-family:'Bebas Neue',sans-serif;font-size:40px;
+  color:rgba(255,215,0,0.3);
+  text-shadow:0 0 10px rgba(255,215,0,0.5);
+}
+.card-body{padding:18px 20px}
+.card-title{
+  font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;
+  transition:color 0.3s;
+}
+.card:hover .card-title{color:var(--gold)}
+.card-tamil{
+  font-size:14px;color:var(--gold);margin-bottom:10px;font-family:'Noto Sans Tamil',sans-serif;
+}
+.card-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.badge{
+  font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600;letter-spacing:0.5px;
+  backdrop-filter:blur(5px);
+}
+.badge-dir{
+  background:linear-gradient(145deg, #1a2a1a 0%, #2d4a2d 100%);
+  color:#6dbb6d;border:1px solid #2d4a2d;
+}
+.badge-genre{
+  background:linear-gradient(145deg, #1a1a2a 0%, #2d2d4a 100%);
+  color:#6d6dbb;border:1px solid #2d2d4a;
+}
+.card-role{
+  font-size:13px;color:#999;line-height:1.5;
+  transition:color 0.3s;
+}
+.card:hover .card-role{color:#ccc}
+.card-expand{
+  margin-top:12px;padding-top:12px;border-top:1px solid #1f1f1f;
+  display:none;
+}
+.card-expand.open{display:block}
+.card-expand p{font-size:13px;color:#bbb;line-height:1.7}
+.card-expand .highlight{color:var(--gold);font-weight:600}
+.expand-btn{
+  margin-top:12px;background:linear-gradient(145deg, #1a1a1a 0%, #222 100%);
+  border:1px solid #333;color:#888;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;
+  font-family:'Poppins',sans-serif;transition:all 0.3s;width:100%;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.expand-btn:hover{
+  border-color:var(--gold);color:var(--gold);
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(255,215,0,0.2);
+}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(10,10,10,0.95) 100%);
+  backdrop-filter:blur(20px);
+  z-index:1000;
+  align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn 0.3s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-overlay.open{display:flex}
+.modal{
+  background:linear-gradient(145deg, #111 0%, #1a1a1a 100%);
+  border:1px solid var(--gold);border-radius:20px;
+  max-width:600px;width:100%;max-height:90vh;overflow-y:auto;
+  animation:modalIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:0 20px 60px rgba(255,215,0,0.3);
+}
+@keyframes modalIn{
+  from{opacity:0;transform:scale(0.9) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.modal-header{
+  padding:28px;border-bottom:1px solid #222;
+  display:flex;gap:20px;align-items:flex-start;
+}
+.modal-emoji{
+  font-size:72px;flex-shrink:0;
+  filter:drop-shadow(0 0 10px rgba(255,215,0,0.5));
+}
+.modal-title-block{}
+.modal-num{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gold);letter-spacing:2px;
+  text-shadow:0 0 5px var(--gold);
+}
+.modal-title{
+  font-size:24px;font-weight:700;margin:6px 0;
+  color:#fff;
+}
+.modal-tamil{
+  font-size:16px;color:var(--gold);font-family:'Noto Sans Tamil',sans-serif;
+}
+.modal-body{padding:24px 28px}
+.modal-row{
+  display:flex;margin-bottom:16px;gap:16px;
+  padding:12px 0;border-bottom:1px solid #1f1f1f;
+}
+.modal-row:last-child{border-bottom:none}
+.modal-label{
+  font-size:13px;color:#666;width:100px;flex-shrink:0;padding-top:4px;
+  font-weight:600;
+}
+.modal-val{
+  font-size:14px;color:#ddd;flex:1;line-height:1.6;
+}
+.modal-val.gold{
+  color:var(--gold);font-weight:700;
+  text-shadow:0 0 5px rgba(255,215,0,0.5);
+}
+.close-modal{
+  position:sticky;top:16px;float:right;margin:16px 20px 0 0;
+  background:linear-gradient(145deg, #1a1a1a 0%, #222 100%);
+  border:1px solid #333;color:#fff;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.close-modal:hover{
+  border-color:var(--gold);color:var(--gold);
+  transform:scale(1.1);
+  box-shadow:0 4px 16px rgba(255,215,0,0.3);
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:24px;color:#666;font-size:13px;
+  border-top:1px solid #1a1a1a;
+  background:linear-gradient(135deg, rgba(10,10,10,0.8) 0%, rgba(26,26,26,0.8) 100%);
+  backdrop-filter:blur(10px);
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .header-name{font-size:56px}
+  .header-stats{flex-direction:column;gap:16px}
+  .grid{grid-template-columns:1fr}
+  .controls{flex-direction:column;gap:12px}
+  .search-box{min-width:100%}
+  .modal{max-width:95vw}
+  .modal-header{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-star">★ THALAPATHY ★</div>
+  <div class="header-name">VIJAY</div>
+  <div class="header-sub">COMPLETE FILMOGRAPHY · 1992 — 2024</div>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-num" id="totalMovies">67</div><div class="stat-label">Movies</div></div>
+    <div class="stat"><div class="stat-num">32</div><div class="stat-label">Years</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Fan Love</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <input class="search-box" type="text" placeholder="Search movie name..." id="searchInput" oninput="filterMovies()">
+  <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn" onclick="setFilter('90s',this)">90s</button>
+  <button class="filter-btn" onclick="setFilter('2000s',this)">2000s</button>
+  <button class="filter-btn" onclick="setFilter('2010s',this)">2010s</button>
+  <button class="filter-btn" onclick="setFilter('2020s',this)">2020s</button>
+</div>
+
+<div class="grid-container">
+  <div class="results-count" id="resultsCount"></div>
+  <div class="grid" id="movieGrid"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="close-modal" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-emoji" id="m-emoji"></div>
+      <div class="modal-title-block">
+        <div class="modal-num" id="m-num"></div>
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-tamil" id="m-tamil"></div>
+      </div>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="footer">Made with ❤️ for Vijay fans · Data for entertainment purposes</div>
+
+<script>
+const movies=[
+  {id:1,year:1992,title:"Naalaiya Theerpu",tamil:"நாளைய தீர்பு",emoji:"⚖️",director:"R. Sundarrajan",genre:"Drama",role:"Supporting",color:"#1a1a0a",note:"Vijay's debut film as a child/young actor.",highlights:"First ever appearance on screen"},
+  {id:2,year:1993,title:"Rasigan",tamil:"ரசிகன்",emoji:"🎭",director:"A. Jagannathan",genre:"Romance",role:"Lead",color:"#1a0a1a",note:"Vijay's first lead role. A romantic drama showcasing his early charm.",highlights:"First lead role at age 18"},
+  {id:3,year:1994,title:"Sendhoorapandi",tamil:"செந்தூரபாண்டி",emoji:"🌺",director:"T. Rajendran",genre:"Action/Drama",role:"Lead",color:"#1a0a0a",note:"Action-drama where Vijay starred alongside T. Rajendran.",highlights:"Early mass action role"},
+  {id:4,year:1994,title:"Vijay",tamil:"விஜய்",emoji:"🌟",director:"S.A. Chandrasekhar",genre:"Action",role:"Lead",color:"#0a0a1a",note:"Self-titled film directed by his father S.A. Chandrasekhar.",highlights:"Named after himself"},
+  {id:5,year:1995,title:"Coimbatore Mappillai",tamil:"கோயம்புத்தூர் மாப்பிள்ளை",emoji:"💍",director:"A. Jagannathan",genre:"Romance/Comedy",role:"Lead",color:"#0a1a0a",note:"Light-hearted romantic comedy set in Coimbatore.",highlights:""},
+  {id:6,year:1995,title:"Chandralekha",tamil:"சந்திரலேகா",emoji:"🌙",director:"Vikraman",genre:"Romance",role:"Lead",color:"#0a0a1a",note:"Superhit romantic film that boosted Vijay's popularity significantly.",highlights:"Major commercial success"},
+  {id:7,year:1996,title:"Vishnu",tamil:"விஷ்ணு",emoji:"🔱",director:"S.A. Chandrasekhar",genre:"Action",role:"Lead",color:"#1a0a0a",note:"Action film directed by his father. Temple-themed storyline.",highlights:""},
+  {id:8,year:1996,title:"Vasantha Vasal",tamil:"வசந்த வாசல்",emoji:"🌸",director:"R. Sundarrajan",genre:"Romance",role:"Lead",color:"#1a1a0a",note:"Rural romance drama.",highlights:""},
+  {id:9,year:1996,title:"Poove Unakkaga",tamil:"பூவே உனக்காக",emoji:"🌹",director:"Vikraman",genre:"Romance",role:"Lead",color:"#1a0a1a",note:"Blockbuster romantic film. One of Vijay's biggest early hits.",highlights:"Massive blockbuster · Vikraman magic"},
+  {id:10,year:1997,title:"Love Today",tamil:"லவ் டுடே",emoji:"❤️",director:"Balasekaran",genre:"Romance",role:"Lead",color:"#0a1a0a",note:"Youth romance film with catchy music.",highlights:"Hit songs"},
+  {id:11,year:1997,title:"Nerukku Ner",tamil:"நேருக்கு நேர்",emoji:"🤝",director:"Vasanth",genre:"Thriller/Romance",role:"Lead",color:"#0a0a1a",note:"Dual-role action thriller by director Vasanth. Very well received.",highlights:"Dual role · Critically acclaimed"},
+  {id:12,year:1997,title:"Kadhalukku Mariyadhai",tamil:"காதலுக்கு மரியாதை",emoji:"💛",director:"Vikraman",genre:"Romance",role:"Lead",color:"#1a1a0a",note:"Super blockbuster! Vijay's defining romantic role. Record-breaking.",highlights:"All-time classic · 365+ day run"},
+  {id:13,year:1998,title:"Minsara Kanna",tamil:"மின்சார கண்ணா",emoji:"⚡",director:"Vikraman",genre:"Romance",role:"Lead",color:"#1a0a0a",note:"Another Vikraman-Vijay superhit with emotional family drama.",highlights:"Superhit · Emotional family drama"},
+  {id:14,year:1999,title:"Priyamanavale",tamil:"பிரியமாணவளே",emoji:"🎓",director:"Bharathan",genre:"Campus Romance",role:"Lead",color:"#0a1a1a",note:"Campus romance with great music by Deva.",highlights:"Campus love story hit"},
+  {id:15,year:1999,title:"Kushi",tamil:"குஷி",emoji:"😄",director:"S.J. Suryah",genre:"Romance/Comedy",role:"Lead",color:"#1a1a0a",note:"Blockbuster comedy-romance directed by S.J. Suryah. Vijay's fun side shines.",highlights:"Superhit · Vijay's comedy peak"},
+  {id:16,year:2000,title:"Mugavaree",tamil:"முகவரி",emoji:"📬",director:"Vijay",genre:"Drama",role:"Lead",color:"#0a0a1a",note:"Vijay's directorial debut (also acted). Emotional family story.",highlights:"Vijay directs himself"},
+  {id:17,year:2001,title:"Friends",tamil:"ஃப்ரெண்ட்ஸ்",emoji:"👫",director:"Siddique",genre:"Action/Comedy",role:"Lead",color:"#1a0a1a",note:"Fun action-comedy with Suriya as co-lead. Massive ensemble hit.",highlights:"Vijay + Suriya together"},
+  {id:18,year:2002,title:"Badri",tamil:"பத்ரி",emoji:"⛰️",director:"Boopathy Pandian",genre:"Action",role:"Lead",color:"#0a1a0a",note:"Mass action film. Introduced Vijay's commercial mass image.",highlights:"Mass commercial hit"},
+  {id:19,year:2002,title:"Thamizhan",tamil:"தமிழன்",emoji:"🏺",director:"Majith",genre:"Action/Drama",role:"Lead",color:"#1a0a0a",note:"Patriotic action drama celebrating Tamil pride.",highlights:"Tamil pride theme"},
+  {id:20,year:2003,title:"Saamy",tamil:"சாமி",emoji:"🚔",director:"Hari",genre:"Action",role:"N/A",color:"#0a0a1a",note:"Note: This is Vikram's film. Vijay had no role here. Listed for disambiguation.",highlights:""},
+  {id:21,year:2003,title:"Thirumalai",tamil:"திருமலை",emoji:"🏔️",director:"Boopathy Pandian",genre:"Romantic Action",role:"Lead",color:"#1a1a0a",note:"Romantic mass entertainer. 'Vaseegara' song became iconic.",highlights:"Vaseegara song — all-time hit"},
+  {id:22,year:2004,title:"Ghilli",tamil:"கில்லி",emoji:"🏏",director:"Dharani",genre:"Action/Thriller",role:"Lead",color:"#1a0a0a",note:"BLOCKBUSTER. Remake of Okkadu. Smashed all records. Vijay's mass image cemented.",highlights:"All-time blockbuster · Record breaker"},
+  {id:23,year:2004,title:"Lakshmi",tamil:"லக்ஷ்மி",emoji:"🪔",director:"Dharani",genre:"Action/Drama",role:"Lead",color:"#0a1a0a",note:"Commercial family action drama.",highlights:""},
+  {id:24,year:2005,title:"Sachein",tamil:"சச்சின்",emoji:"🏏",director:"John Mahendran",genre:"Comedy/Romance",role:"Lead",color:"#0a0a1a",note:"Youth college drama with cricket theme. Songs were superhit.",highlights:"Youth blockbuster · Hit songs"},
+  {id:25,year:2005,title:"Sivakasi",tamil:"சிவகாசி",emoji:"🧨",director:"Perarasu",genre:"Action",role:"Lead",color:"#1a0a1a",note:"Socio-political mass action drama. One of Vijay's best performances.",highlights:"Critically acclaimed · Best performance"},
+  {id:26,year:2006,title:"Vettaikaaran (Pokkiri)",tamil:"போக்கிரி",emoji:"🔫",director:"Prabhu Deva",genre:"Mass Action",role:"Lead",color:"#1a0a0a",note:"Remake of Telugu Pokiri. Mass blockbuster that broke records in 2007.",highlights:"Blockbuster · Prabhu Deva direction"},
+  {id:27,year:2007,title:"Sura (Azhagiya Tamil Magan)",tamil:"அழகிய தமிழ் மகன்",emoji:"🌊",director:"Boopathy Pandian",genre:"Action",role:"Lead",color:"#0a1a1a",note:"Big-budget action film with Vijay's mass persona.",highlights:""},
+  {id:28,year:2008,title:"Kuruvi",tamil:"குருவி",emoji:"🦅",director:"Dharani",genre:"Action/Comedy",role:"Lead",color:"#1a1a0a",note:"Mass action entertainer with comedy elements.",highlights:""},
+  {id:29,year:2009,title:"Vettaikaran",tamil:"வேட்டைக்காரன்",emoji:"🛡️",director:"Babu Sivan",genre:"Mass Action",role:"Lead",color:"#1a0a0a",note:"Vijay plays a cop protecting a girl. Mass blockbuster.",highlights:"Mass police action hit"},
+  {id:30,year:2010,title:"Sura",tamil:"சூரா",emoji:"🌊",director:"S.P. Rajkumar",genre:"Action",role:"Lead",color:"#0a0a1a",note:"Sea-based action film. Big budget.",highlights:""},
+  {id:31,year:2011,title:"Kaavalan",tamil:"காவலன்",emoji:"🦁",director:"Siruthai Siva",genre:"Action/Comedy",role:"Lead",color:"#0a1a0a",note:"Remake of Bodyguard. Comedy-action family entertainer.",highlights:"Family blockbuster"},
+  {id:32,year:2011,title:"Velayutham",tamil:"வேலாயுதம்",emoji:"⚔️",director:"G. Dhananjayan",genre:"Action/Drama",role:"Lead",color:"#1a0a1a",note:"Mass action drama with a strong revenge theme.",highlights:"Superb mass scenes"},
+  {id:33,year:2012,title:"Nanban",tamil:"நண்பன்",emoji:"🎓",director:"Shankar",genre:"Comedy/Drama",role:"Lead",color:"#1a1a0a",note:"Remake of 3 Idiots directed by Shankar. Massive commercial success.",highlights:"Shankar × Vijay · 3 Idiots remake"},
+  {id:34,year:2012,title:"Thuppakki",tamil:"துப்பாக்கி",emoji:"💥",director:"A.R. Murugadoss",genre:"Action/Thriller",role:"Lead",color:"#1a0a0a",note:"Army officer thriller. One of Vijay's finest films. AR Rahman music.",highlights:"Army thriller · AR Rahman · Classic"},
+  {id:35,year:2013,title:"Jilla",tamil:"ஜில்லா",emoji:"👑",director:"R.T. Neason",genre:"Action/Drama",role:"Lead",color:"#0a1a0a",note:"Mohanlal and Vijay together. Action drama. Massive opening.",highlights:"Vijay + Mohanlal"},
+  {id:36,year:2014,title:"Kaththi",tamil:"கத்தி",emoji:"🌾",director:"A.R. Murugadoss",genre:"Action/Drama",role:"Dual Lead",color:"#0a0a1a",note:"Dual role social drama. Addressed farmer issues. Critically acclaimed.",highlights:"Dual role · Social message · ARMurugadoss"},
+  {id:37,year:2015,title:"Puli",tamil:"புலி",emoji:"🐯",director:"Chimbu Deven",genre:"Fantasy Action",role:"Lead",color:"#1a0a1a",note:"Fantasy adventure film. Huge budget. Mixed response.",highlights:"Fantasy epic · Biggest budget then"},
+  {id:38,year:2015,title:"Theri",tamil:"தேரி",emoji:"🚔",director:"Atlee",genre:"Action/Drama",role:"Lead",color:"#1a1a0a",note:"Vijay's cop role with emotional family track. Blockbuster. Atlee debut.",highlights:"Blockbuster · Atlee × Vijay begins"},
+  {id:39,year:2016,title:"Bairavaa",tamil:"பைரவா",emoji:"🥁",director:"Bharathan",genre:"Action/Drama",role:"Lead",color:"#1a0a0a",note:"Mass action drama with Santhosh Narayanan music.",highlights:""},
+  {id:40,year:2016,title:"Mersal",tamil:"மெர்சல்",emoji:"🩺",director:"Atlee",genre:"Action/Drama",role:"Triple Role",color:"#0a1a0a",note:"Triple role! Historical + modern + undercover. Controversy with government. Huge hit.",highlights:"Triple role · Political controversy · Blockbuster"},
+  {id:41,year:2018,title:"Sarkar",tamil:"சார்க்கார்",emoji:"🗳️",director:"A.R. Murugadoss",genre:"Political Action",role:"Lead",color:"#0a0a1a",note:"Political mass drama. Vijay plays an NRI who fights corrupt politics.",highlights:"Political blockbuster · Record collections"},
+  {id:42,year:2019,title:"Bigil",tamil:"பிகில்",emoji:"⚽",director:"Atlee",genre:"Sports/Action",role:"Dual Lead",color:"#1a0a1a",note:"Sports drama centered on women's football. Dual role. All-time blockbuster.",highlights:"All-time blockbuster · Women's football · Diwali release"},
+  {id:43,year:2020,title:"Master",tamil:"மாஸ்டர்",emoji:"🎓",director:"Lokesh Kanagaraj",genre:"Action/Thriller",role:"Lead",color:"#1a1a0a",note:"Released during COVID. Vijay vs Vijay Sethupathi. Landmark film.",highlights:"COVID release · Thalapathy vs Makkal Selvan · Landmark"},
+  {id:44,year:2021,title:"Beast",tamil:"பீஸ்ட்",emoji:"🐯",director:"Nelson Dilipkumar",genre:"Action/Comedy",role:"Lead",color:"#1a0a0a",note:"RAW agent in mall hostage situation. Fun mass entertainer.",highlights:"Nelson × Vijay · AR Rahman"},
+  {id:45,year:2022,title:"Varisu",tamil:"வாரிசு",emoji:"👔",director:"Vamshi Paidipally",genre:"Family Drama",role:"Lead",color:"#0a1a0a",note:"Family drama released on Pongal 2023. Feel-good entertainer.",highlights:"Pongal 2023 blockbuster · Family drama"},
+  {id:46,year:2023,title:"Leo",tamil:"லியோ",emoji:"🦁",director:"Lokesh Kanagaraj",genre:"Action/Thriller",role:"Lead",color:"#0a0a1a",note:"Part of Lokesh Cinematic Universe. Vijay's most intense dark role. Blockbuster.",highlights:"LCU · Darkest role · All-time opening record"},
+  {id:47,year:2024,title:"GOAT - Greatest of All Time",tamil:"ஜி.ஓ.ஏ.டி",emoji:"🐐",director:"Venkat Prabhu",genre:"Action/Sci-Fi",role:"Dual Lead",color:"#1a0a1a",note:"Vijay's last Tamil film before entering politics. Time-travel action. Emotional farewell to cinema.",highlights:"FINAL TAMIL FILM · Emotional farewell · Vijay enters politics"},
+];
+
+let currentFilter='all';
+let currentMovies=[...movies];
+
+function getDecade(y){
+  if(y<2000)return'90s';
+  if(y<2010)return'2000s';
+  if(y<2020)return'2010s';
+  return'2020s';
+}
+
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterMovies();
+}
+
+function filterMovies(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  currentMovies=movies.filter(m=>{
+    const matchSearch=m.title.toLowerCase().includes(q)||m.tamil.includes(q)||String(m.year).includes(q)||m.director.toLowerCase().includes(q);
+    const matchFilter=currentFilter==='all'||getDecade(m.year)===currentFilter;
+    return matchSearch&&matchFilter;
+  });
+  renderGrid();
+}
+
+function renderGrid(){
+  const grid=document.getElementById('movieGrid');
+  document.getElementById('resultsCount').textContent=`Showing ${currentMovies.length} of ${movies.length} movies`;
+  grid.innerHTML='';
+  currentMovies.forEach((m,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.style.animationDelay=(i*0.04)+'s';
+    card.innerHTML=`
+      <div class="card-poster" style="background:${m.color}">
+        <span style="font-size:56px">${m.emoji}</span>
+        <div class="card-year-badge">${m.year}</div>
+        <div class="card-num">#${m.id}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${m.title}</div>
+        <div class="card-tamil">${m.tamil}</div>
+        <div class="card-meta">
+          <span class="badge badge-dir">Dir: ${m.director.split(' ').slice(-1)[0]}</span>
+          <span class="badge badge-genre">${m.genre.split('/')[0]}</span>
+        </div>
+        <div class="card-role" style="color:#777;font-size:11px">${m.role} Role</div>
+        ${m.highlights?`<div style="margin-top:8px;font-size:11px;color:var(--gold)">★ ${m.highlights}</div>`:''}
+      </div>
+    `;
+    card.onclick=()=>openModal(m);
+    grid.appendChild(card);
+  });
+}
+
+function openModal(m){
+  document.getElementById('m-emoji').textContent=m.emoji;
+  document.getElementById('m-num').textContent=`MOVIE #${m.id} · ${m.year}`;
+  document.getElementById('m-title').textContent=m.title;
+  document.getElementById('m-tamil').textContent=m.tamil;
+  document.getElementById('m-body').innerHTML=`
+    <div class="modal-row"><div class="modal-label">Director</div><div class="modal-val">${m.director}</div></div>
+    <div class="modal-row"><div class="modal-label">Genre</div><div class="modal-val">${m.genre}</div></div>
+    <div class="modal-row"><div class="modal-label">Vijay's Role</div><div class="modal-val gold">${m.role}</div></div>
+    <div class="modal-row"><div class="modal-label">Year</div><div class="modal-val">${m.year}</div></div>
+    <div class="modal-row"><div class="modal-label">About</div><div class="modal-val">${m.note}</div></div>
+    ${m.highlights?`<div class="modal-row"><div class="modal-label">Highlights</div><div class="modal-val gold">★ ${m.highlights}</div></div>`:''}
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalOnBg(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+
+document.getElementById('totalMovies').textContent=movies.length;
+renderGrid();
+</script>
+</body>
+</html>
